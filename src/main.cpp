@@ -1,8 +1,8 @@
-#include <iostream>
 #include <vector>
 
 #include "../includes/Process.h"
-#include "../includes/Scheduler.h"
+#include "../includes/FCFSScheduler.h"
+
 using namespace std;
 
 int main()
@@ -13,13 +13,9 @@ int main()
         {3, 4, 6, 1}
     };
 
-    for (const auto &p : processes)
-    {
-        cout << "PID: " << p.pid
-             << " Arrival: " << p.arrivalTime
-             << " Burst: " << p.burstTime
-             << " Priority: " << p.priority << endl;
-    }
+    FCFSScheduler fcfs;
+
+    fcfs.run(processes);
 
     return 0;
 }

@@ -1,11 +1,11 @@
-#include "../includes/FCFSSchedular.h"
+#include "../includes/FCFSScheduler.h"
 
 #include <algorithm>
 #include <iostream>
 
 using namespace std;
 
-void FCFSSchedular::run(vector<Process>& processes)
+void FCFSScheduler::run(vector<Process>& processes)
 {
     sort(processes.begin(), processes.end(),
         [](const Process &a, const Process &b)
