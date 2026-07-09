@@ -25,6 +25,8 @@ void FCFSScheduler::run(vector<Process>& processes)
         p.completionTime = currentTime;
         p.turnaroundTime = p.completionTime - p.arrivalTime;
         p.waitingTime = p.turnaroundTime - p.burstTime;
+
+        p.completed = true;
     }
 
     cout << "\n-------------------------------------------------------------\n";

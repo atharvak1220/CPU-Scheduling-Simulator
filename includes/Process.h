@@ -22,6 +22,8 @@ struct Process
     int turnaroundTime = 0;
 
     int remainingTime = 0;
+
+    bool completed = false;
 };
 
 #endif
