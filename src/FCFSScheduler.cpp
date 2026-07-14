@@ -1,5 +1,5 @@
 #include "../includes/FCFSScheduler.h"
-
+#include "../includes/GanttChart.h"
 #include <algorithm>
 #include <iostream>
 
@@ -13,14 +13,23 @@ void FCFSScheduler::run(vector<Process>& processes)
             return a.arrivalTime < b.arrivalTime;
         });
 
+    vector<GanttBlock> gantt;
     int currentTime = 0;
-
     for (auto &p : processes)
     {
         if (currentTime < p.arrivalTime)
             currentTime = p.arrivalTime;
 
+
+        int startTime = currentTime;
+
         currentTime += p.burstTime;
+
+        gantt.push_back({
+            p.pid,
+            startTime,
+            currentTime
+        });
 
         p.completionTime = currentTime;
         p.turnaroundTime = p.completionTime - p.arrivalTime;
@@ -28,6 +37,7 @@ void FCFSScheduler::run(vector<Process>& processes)
 
         p.completed = true;
     }
+    printGanttChart(gantt);
 
     cout << "\n-------------------------------------------------------------\n";
     cout << "PID\tAT\tBT\tCT\tWT\tTAT\n";
